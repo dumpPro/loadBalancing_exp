@@ -1,0 +1,65 @@
+loading app controllers/wrr_controller.py
+loading app ryu.controller.ofp_handler
+instantiating app controllers/wrr_controller.py of WRRLoadBalancerController
+======================================================================
+WRR Load Balancer Controller for Research Started
+======================================================================
+
+TOPOLOGY CONFIGURATION:
+  Servers (Backend Pool): h1, h2, h3, h4
+    - h1: 10.0.0.1 (Weight: 4)
+    - h2: 10.0.0.2 (Weight: 3)
+    - h3: 10.0.0.3 (Weight: 2)
+    - h4: 10.0.0.4 (Weight: 1)
+  Clients: h5-h16 (10.0.0.5-16)
+  Virtual IP (VIP): 10.0.0.100
+
+Loaded weights from weights.json: {'10.0.0.1': 1, '10.0.0.2': 1, '10.0.0.3': 1, '10.0.0.4': 1}
+Final WRR Schedule: ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
+Server weights: [('10.0.0.1', 1), ('10.0.0.2', 1), ('10.0.0.3', 1), ('10.0.0.4', 1)]
+VIP: 10.0.0.100
+Sticky Sessions: False
+Servers: ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
+WRR Schedule: ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
+======================================================================
+instantiating app ryu.controller.ofp_handler of OFPHandler
+Switch s19 connected
+  Edge s19: Installed proactive flows
+Switch s8 connected
+  Agg s8: Installed proactive flows
+Switch s10 connected
+  Agg s10: Installed proactive flows
+Switch s13 connected
+  Edge s13: Installed proactive flows
+Switch s3 connected
+  Core s3: Installed proactive flows
+Switch s7 connected
+  Agg s7: Installed proactive flows
+Switch s4 connected
+  Core s4: Installed proactive flows
+Switch s15 connected
+  Edge s15: Installed proactive flows
+Switch s1 connected
+  Core s1: Installed proactive flows
+Switch s14 connected
+  Edge s14: Installed proactive flows
+Switch s6 connected
+  Agg s6: Installed proactive flows
+Switch s9 connected
+  Agg s9: Installed proactive flows
+Switch s12 connected
+  Agg s12: Installed proactive flows
+Switch s17 connected
+  Edge s17: Installed proactive flows
+Switch s20 connected
+  Edge s20: Installed proactive flows
+Switch s18 connected
+  Edge s18: Installed proactive flows
+Switch s2 connected
+  Core s2: Installed proactive flows
+Switch s11 connected
+  Agg s11: Installed proactive flows
+Switch s5 connected
+  Agg s5: Installed proactive flows
+Switch s16 connected
+  Edge s16: Installed proactive flows

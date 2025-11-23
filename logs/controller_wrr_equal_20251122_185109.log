@@ -1,0 +1,87 @@
+loading app controllers/wrr_controller.py
+loading app ryu.controller.ofp_handler
+instantiating app controllers/wrr_controller.py of WRRLoadBalancerController
+======================================================================
+WRR Load Balancer Controller (FIXED) Started
+======================================================================
+Loaded weights from weights.json: {'10.0.0.1': 1, '10.0.0.2': 1, '10.0.0.3': 1, '10.0.0.4': 1}
+VIP: 10.0.0.100
+WRR Schedule: ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
+======================================================================
+instantiating app ryu.controller.ofp_handler of OFPHandler
+Switch s19 connected
+  s19: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s8 connected
+  s8: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s14 connected
+  s14: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s6 connected
+  s6: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s7 connected
+  s7: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s15 connected
+  s15: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s3 connected
+  s3: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s10 connected
+  s10: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s13 connected
+  s13: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s12 connected
+  s12: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s1 connected
+  s1: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s4 connected
+  s4: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s20 connected
+  s20: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s2 connected
+  s2: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s9 connected
+  s9: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s11 connected
+  s11: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s18 connected
+  s18: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s16 connected
+  s16: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s17 connected
+  s17: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s5 connected
+  s5: Installed VIP flow (priority 150) -> CONTROLLER
+[ARP-VIP] Request from 10.0.0.5 (MAC:00:00:00:00:00:05) on s15 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[LB-NEW] Flow #1: 10.0.0.5:59804 -> VIP:0 => Server 10.0.0.1 (ICMP)
+[LB-NEW] Flow #2: 10.0.0.5:44782 -> VIP:5001 => Server 10.0.0.2 (TCP)
+[ARP-VIP] Request from 10.0.0.6 (MAC:00:00:00:00:00:06) on s15 port 2
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.7 (MAC:00:00:00:00:00:07) on s16 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.8 (MAC:00:00:00:00:00:08) on s16 port 2
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[LB-NEW] Flow #3: 10.0.0.6:38234 -> VIP:5002 => Server 10.0.0.3 (TCP)
+[ARP-VIP] Request from 10.0.0.11 (MAC:00:00:00:00:00:0b) on s18 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.9 (MAC:00:00:00:00:00:09) on s17 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.10 (MAC:00:00:00:00:00:0a) on s17 port 2
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[LB-NEW] Flow #4: 10.0.0.7:34640 -> VIP:5003 => Server 10.0.0.4 (TCP)
+[ARP-VIP] Request from 10.0.0.13 (MAC:00:00:00:00:00:0d) on s19 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.12 (MAC:00:00:00:00:00:0c) on s18 port 2
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[LB-NEW] Flow #5: 10.0.0.11:47100 -> VIP:6003 => Server 10.0.0.1 (TCP)
+[LB-NEW] Flow #6: 10.0.0.8:36806 -> VIP:5004 => Server 10.0.0.2 (TCP)
+[LB-NEW] Flow #7: 10.0.0.9:57000 -> VIP:6001 => Server 10.0.0.3 (TCP)
+[LB-NEW] Flow #8: 10.0.0.10:46612 -> VIP:6002 => Server 10.0.0.4 (TCP)
+[LB-NEW] Flow #9: 10.0.0.12:38514 -> VIP:7001 => Server 10.0.0.1 (TCP)
+[LB-NEW] Flow #10: 10.0.0.13:42260 -> VIP:7002 => Server 10.0.0.2 (TCP)
+[LB-NEW] Flow #11: 10.0.0.7:46526 -> VIP:5003 => Server 10.0.0.3 (UDP)
+[LB-NEW] Flow #12: 10.0.0.10:35952 -> VIP:6002 => Server 10.0.0.4 (UDP)
+[ARP-VIP] Request from 10.0.0.5 (MAC:00:00:00:00:00:05) on s15 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.10 (MAC:00:00:00:00:00:0a) on s17 port 2
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff
+[ARP-VIP] Request from 10.0.0.5 (MAC:00:00:00:00:00:05) on s15 port 1
+[ARP-VIP] Sending reply: VIP 10.0.0.100 is at 00:00:00:00:00:ff

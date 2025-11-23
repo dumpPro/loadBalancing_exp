@@ -1,0 +1,96 @@
+Cannot open network namespace "h5": No such file or directory
+Cannot open network namespace "h5": No such file or directory
+Cannot open network namespace "h5": No such file or directory
+Cannot open network namespace "h5": No such file or directory
+Cannot open network namespace "h5": No such file or directory
+Cannot open network namespace "h6": No such file or directory
+Cannot open network namespace "h6": No such file or directory
+Cannot open network namespace "h6": No such file or directory
+Cannot open network namespace "h6": No such file or directory
+Cannot open network namespace "h6": No such file or directory
+Cannot open network namespace "h7": No such file or directory
+Cannot open network namespace "h7": No such file or directory
+Cannot open network namespace "h7": No such file or directory
+Cannot open network namespace "h7": No such file or directory
+Cannot open network namespace "h7": No such file or directory
+Cannot open network namespace "h8": No such file or directory
+Cannot open network namespace "h8": No such file or directory
+Cannot open network namespace "h8": No such file or directory
+Cannot open network namespace "h8": No such file or directory
+Cannot open network namespace "h9": No such file or directory
+Cannot open network namespace "h8": No such file or directory
+Cannot open network namespace "h9": No such file or directory
+Cannot open network namespace "h9": No such file or directory
+Cannot open network namespace "h9": No such file or directory
+Cannot open network namespace "h9": No such file or directory
+Cannot open network namespace "h10": No such file or directory
+Cannot open network namespace "h10": No such file or directory
+Cannot open network namespace "h10": No such file or directory
+Cannot open network namespace "h10": No such file or directory
+Cannot open network namespace "h10": No such file or directory
+Cannot open network namespace "h11": No such file or directory
+Cannot open network namespace "h11": No such file or directory
+Cannot open network namespace "h11": No such file or directory
+Cannot open network namespace "h11": No such file or directory
+Cannot open network namespace "h12": No such file or directory
+Cannot open network namespace "h11": No such file or directory
+Cannot open network namespace "h12": No such file or directory
+Cannot open network namespace "h12": No such file or directory
+Cannot open network namespace "h12": No such file or directory
+Cannot open network namespace "h12": No such file or directory
+Cannot open network namespace "h13": No such file or directory
+Cannot open network namespace "h13": No such file or directory
+Cannot open network namespace "h13": No such file or directory
+sudo ip netns exec h5 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5000 &
+sudo ip netns exec h5 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5001 &
+sudo ip netns exec h5 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5002 &
+sudo ip netns exec h5 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5003 &
+sudo ip netns exec h5 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5004 &
+sudo ip netns exec h6 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5100 &
+sudo ip netns exec h6 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5101 &
+sudo ip netns exec h6 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5102 &
+sudo ip netns exec h6 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5103 &
+sudo ip netns exec h6 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5104 &
+sudo ip netns exec h7 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5200 &
+sudo ip netns exec h7 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5201 &
+sudo ip netns exec h7 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5202 &
+sudo ip netns exec h7 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5203 &
+sudo ip netns exec h7 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5204 &
+sudo ip netns exec h8 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5300 &
+sudo ip netns exec h8 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5301 &
+sudo ip netns exec h8 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5302 &
+sudo ip netns exec h8 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5303 &
+sudo ip netns exec h8 iperf3 -c 10.0.0.100 -u -b 64K -l 64 -t 180 -p 5304 &
+sudo ip netns exec h9 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6000 &
+sudo ip netns exec h9 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6001 &
+sudo ip netns exec h9 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6002 &
+sudo ip netns exec h9 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6003 &
+sudo ip netns exec h9 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6004 &
+sudo ip netns exec h10 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6100 &
+sudo ip netns exec h10 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6101 &
+sudo ip netns exec h10 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6102 &
+sudo ip netns exec h10 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6103 &
+sudo ip netns exec h10 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6104 &
+sudo ip netns exec h11 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6200 &
+sudo ip netns exec h11 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6201 &
+sudo ip netns exec h11 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6202 &
+sudo ip netns exec h11 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6203 &
+sudo ip netns exec h11 iperf3 -c 10.0.0.100 -u -b 4M -t 180 -p 6204 &
+sudo ip netns exec h12 iperf3 -c 10.0.0.100 -t 180 -p 7000 &
+sudo ip netns exec h12 iperf3 -c 10.0.0.100 -t 180 -p 7001 &
+sudo ip netns exec h12 iperf3 -c 10.0.0.100 -t 180 -p 7002 &
+sudo ip netns exec h12 iperf3 -c 10.0.0.100 -t 180 -p 7003 &
+sudo ip netns exec h12 iperf3 -c 10.0.0.100 -t 180 -p 7004 &
+sudo ip netns exec h13 iperf3 -c 10.0.0.100 -t 180 -p 7100 &
+sudo ip netns exec h13 iperf3 -c 10.0.0.100 -t 180 -p 7101 &
+sudo ip netns exec h13 iperf3 -c 10.0.0.100 -t 180 -p 7102 &
+sudo ip netns exec h13 iperf3 -c 10.0.0.100 -t 180 -p 7103 &
+sudo ip netns exec h13 iperf3 -c 10.0.0.100 -t 180 -p 7104 &
+for i in {1..30}; do sudo ip netns exec h14 curl -s http://10.0.0.100:8000/ > /dev/null; sleep 10; done &
+for i in {1..30}; do sudo ip netns exec h15 curl -s http://10.0.0.100:8000/ > /dev/null; sleep 10; done &
+for i in {1..30}; do sudo ip netns exec h16 curl -s http://10.0.0.100:8000/ > /dev/null; sleep 10; done &
+Cannot open network namespace "h13": No such file or directory
+Cannot open network namespace "h13": No such file or directory
+Cannot open network namespace "h14": No such file or directory
+Cannot open network namespace "h16": No such file or directory
+Cannot open network namespace "h15": No such file or directory

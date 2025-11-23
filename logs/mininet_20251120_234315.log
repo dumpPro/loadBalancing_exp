@@ -1,0 +1,17 @@
+*** Creating network
+*** Adding controller
+Connecting to remote controller at 127.0.0.1:6653
+*** Adding hosts:
+h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 
+*** Adding switches:
+s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20 
+*** Adding links:
+(s1, s5) (s1, s7) (s1, s9) (s1, s11) (s2, s6) (s2, s8) (s2, s10) (s2, s12) (s3, s5) (s3, s7) (s3, s9) (s3, s11) (s4, s6) (s4, s8) (s4, s10) (s4, s12) (s5, s13) (s5, s14) (s6, s13) (s6, s14) (s7, s15) (s7, s16) (s8, s15) (s8, s16) (s9, s17) (s9, s18) (s10, s17) (s10, s18) (s11, s19) (s11, s20) (s12, s19) (s12, s20) (s13, h1) (s13, h2) (s14, h3) (s14, h4) (s15, h5) (s15, h6) (s16, h7) (s16, h8) (s17, h9) (s17, h10) (s18, h11) (s18, h12) (s19, h13) (s19, h14) (s20, h15) (s20, h16) 
+*** Configuring hosts
+h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 
+*** Starting controller
+c0 
+*** Starting 20 switches
+s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20 ...
+*** Starting CLI:
+mininet> 

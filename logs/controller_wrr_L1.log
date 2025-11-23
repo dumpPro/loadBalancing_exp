@@ -1,0 +1,35 @@
+loading app controllers/wrr_controller.py
+loading app ryu.controller.ofp_handler
+instantiating app controllers/wrr_controller.py of WRRLoadBalancerController
+======================================================================
+WRR Load Balancer Controller (FIXED) Started
+======================================================================
+Loaded weights from weights.json: {'10.0.0.1': 1, '10.0.0.2': 1, '10.0.0.3': 1, '10.0.0.4': 1}
+VIP: 10.0.0.100
+WRR Schedule: ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
+======================================================================
+instantiating app ryu.controller.ofp_handler of OFPHandler
+hub: uncaught exception: Traceback (most recent call last):
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/lib/hub.py", line 60, in _launch
+    return func(*args, **kwargs)
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/controller/controller.py", line 204, in server_loop
+    server = StreamServer((CONF.ofp_listen_host,
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/lib/hub.py", line 127, in __init__
+    self.server = eventlet.listen(listen_info)
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/eventlet/convenience.py", line 78, in listen
+    sock.bind(addr)
+OSError: [Errno 98] Address already in use
+
+hub: uncaught exception: Traceback (most recent call last):
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/lib/hub.py", line 60, in _launch
+    return func(*args, **kwargs)
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/controller/controller.py", line 153, in __call__
+    self.server_loop(self.ofp_tcp_listen_port,
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/controller/controller.py", line 204, in server_loop
+    server = StreamServer((CONF.ofp_listen_host,
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/ryu/lib/hub.py", line 127, in __init__
+    self.server = eventlet.listen(listen_info)
+  File "/home/rahel/ryu39/lib/python3.9/site-packages/eventlet/convenience.py", line 78, in listen
+    sock.bind(addr)
+OSError: [Errno 98] Address already in use
+

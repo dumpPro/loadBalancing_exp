@@ -1,0 +1,35 @@
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5000 -u -b 64K -l 64 -t 30 --bind-dev h5-eth0 > /tmp/voip_h5_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5001 -u -b 64K -l 64 -t 30 --bind-dev h5-eth0 > /tmp/voip_h5_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5002 -u -b 64K -l 64 -t 30 --bind-dev h5-eth0 > /tmp/voip_h5_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5003 -u -b 64K -l 64 -t 30 --bind-dev h5-eth0 > /tmp/voip_h5_s3.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5004 -u -b 64K -l 64 -t 30 --bind-dev h5-eth0 > /tmp/voip_h5_s4.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5100 -u -b 64K -l 64 -t 30 --bind-dev h6-eth0 > /tmp/voip_h6_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5101 -u -b 64K -l 64 -t 30 --bind-dev h6-eth0 > /tmp/voip_h6_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5102 -u -b 64K -l 64 -t 30 --bind-dev h6-eth0 > /tmp/voip_h6_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5103 -u -b 64K -l 64 -t 30 --bind-dev h6-eth0 > /tmp/voip_h6_s3.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5104 -u -b 64K -l 64 -t 30 --bind-dev h6-eth0 > /tmp/voip_h6_s4.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5200 -u -b 64K -l 64 -t 30 --bind-dev h7-eth0 > /tmp/voip_h7_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5201 -u -b 64K -l 64 -t 30 --bind-dev h7-eth0 > /tmp/voip_h7_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5202 -u -b 64K -l 64 -t 30 --bind-dev h7-eth0 > /tmp/voip_h7_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5203 -u -b 64K -l 64 -t 30 --bind-dev h7-eth0 > /tmp/voip_h7_s3.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5204 -u -b 64K -l 64 -t 30 --bind-dev h7-eth0 > /tmp/voip_h7_s4.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5300 -u -b 64K -l 64 -t 30 --bind-dev h8-eth0 > /tmp/voip_h8_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5301 -u -b 64K -l 64 -t 30 --bind-dev h8-eth0 > /tmp/voip_h8_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5302 -u -b 64K -l 64 -t 30 --bind-dev h8-eth0 > /tmp/voip_h8_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5303 -u -b 64K -l 64 -t 30 --bind-dev h8-eth0 > /tmp/voip_h8_s3.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 5304 -u -b 64K -l 64 -t 30 --bind-dev h8-eth0 > /tmp/voip_h8_s4.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6000 -u -b 2M -t 30 --bind-dev h9-eth0 > /tmp/video_h9_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6001 -u -b 2M -t 30 --bind-dev h9-eth0 > /tmp/video_h9_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6002 -u -b 2M -t 30 --bind-dev h9-eth0 > /tmp/video_h9_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6100 -u -b 2M -t 30 --bind-dev h10-eth0 > /tmp/video_h10_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6101 -u -b 2M -t 30 --bind-dev h10-eth0 > /tmp/video_h10_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6102 -u -b 2M -t 30 --bind-dev h10-eth0 > /tmp/video_h10_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6200 -u -b 2M -t 30 --bind-dev h11-eth0 > /tmp/video_h11_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6201 -u -b 2M -t 30 --bind-dev h11-eth0 > /tmp/video_h11_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 6202 -u -b 2M -t 30 --bind-dev h11-eth0 > /tmp/video_h11_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 7000 -t 30 --bind-dev h12-eth0 > /tmp/file_h12_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 7001 -t 30 --bind-dev h12-eth0 > /tmp/file_h12_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 7002 -t 30 --bind-dev h12-eth0 > /tmp/file_h12_s2.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 7100 -t 30 --bind-dev h13-eth0 > /tmp/file_h13_s0.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 7101 -t 30 --bind-dev h13-eth0 > /tmp/file_h13_s1.log 2>&1 &
+sudo timeout 30 iperf3 -c 10.0.0.100 -p 7102 -t 30 --bind-dev h13-eth0 > /tmp/file_h13_s2.log 2>&1 &

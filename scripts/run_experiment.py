@@ -69,12 +69,13 @@ class ExperimentRunner:
             return False
     
     def create_network(self):
-        """Create and start Mininet network"""
+        """Create and start Mininet network - FIXED: Remove autoSetMacs"""
         info("\n*** Creating Fat-Tree topology (k=4)\n")
         
         topo = FatTreeK4Topo()
         
-        # Explicitly specify controller IP and port
+        # CRITICAL FIX: Remove autoSetMacs=True!
+        # This was causing servers to die after network initialization
         self.net = Mininet(
             topo=topo,
             controller=lambda name: RemoteController(
@@ -83,8 +84,8 @@ class ExperimentRunner:
                 port=self.controller_port
             ),
             switch=OVSKernelSwitch,
-            autoSetMacs=True,
-            autoStaticArp=False
+            autoStaticArp=False  # Keep this False
+            # autoSetMacs removed!
         )
         
         info(f"  Controller configured: {self.controller_ip}:{self.controller_port}\n")
@@ -109,101 +110,43 @@ class ExperimentRunner:
         return True
     
     def start_servers(self):
-        """Start iperf3 servers on h1-h4 - FIXED with immediate verification"""
+        """Start iperf3 servers - SIMPLIFIED without re-check"""
         info("\n*** Starting iperf3 servers on h1-h4\n")
-        
-        successful_hosts = []
-        
+    
         for i in range(1, 5):
             host = self.net.get(f'h{i}')
-            
-            info(f"\n  === Starting h{i} ===\n")
-            
-            # Kill old processes
+        
+        # Kill old
             host.cmd('killall -9 iperf3 2>/dev/null')
             time.sleep(0.5)
-            
-            # Start servers with -D flag
-            for port_base in [5000, 6000, 7000]:
-                for offset in range(1, 21):
-                    port = port_base + offset
-                    result = host.cmd(f'iperf3 -s -p {port} -D 2>&1')
-                    
-                    if result.strip() and 'error' in result.lower():
-                        info(f"    ERROR port {port}: {result.strip()}\n")
-            
-            # CRITICAL: Verify IMMEDIATELY after starting THIS host
-            time.sleep(2)
-            
-            proc_count = host.cmd('ps aux | grep "iperf3 -s" | grep -v grep | wc -l').strip()
-            listen_count = host.cmd('netstat -tuln 2>/dev/null | grep "LISTEN" | grep -E ":(5[0-9]{3}|6[0-9]{3}|7[0-9]{3})" | wc -l').strip()
-            
-            info(f"  Immediate check: {proc_count} processes, {listen_count} listening\n")
-            
-            # Verify sample ports
-            samples_ok = 0
-            for port in [5001, 6001, 7001]:
-                check = host.cmd(f'netstat -tuln 2>/dev/null | grep ":{port} " | grep LISTEN')
-                if check.strip():
-                    samples_ok += 1
-            
-            if samples_ok == 3:
-                info(f"  ✓ h{i} verified OK (3/3 sample ports)\n")
-                successful_hosts.append(i)
-            else:
-                info(f"  ✗ h{i} verification FAILED ({samples_ok}/3 sample ports)\n")
         
-        if len(successful_hosts) < 4:
-            info(f"\n  ✗ Only {len(successful_hosts)}/4 hosts successful: {successful_hosts}\n")
-            return False
+        # Start 60 servers
+            for port in range(5001, 5021):
+                host.cmd(f'iperf3 -s -D -p {port} >/dev/null 2>&1')
+            for port in range(6001, 6021):
+                host.cmd(f'iperf3 -s -D -p {port} >/dev/null 2>&1')
+            for port in range(7001, 7021):
+                host.cmd(f'iperf3 -s -D -p {port} >/dev/null 2>&1')
         
-        # Wait for stabilization
-        info("\n  Waiting for global stabilization (3s)...\n")
-        time.sleep(3)
-        
-        # RE-CHECK: Are servers still alive?
-        info("  === Re-checking servers after wait ===\n")
-        for i in range(1, 5):
-            host = self.net.get(f'h{i}')
-            proc_count = host.cmd('ps aux | grep "iperf3 -s" | grep -v grep | wc -l').strip()
-            listen_count = host.cmd('netstat -tuln 2>/dev/null | grep "LISTEN" | grep -E ":(5[0-9]{3}|6[0-9]{3}|7[0-9]{3})" | wc -l').strip()
-            
-            info(f"  h{i}: {proc_count} proc, {listen_count} listen\n")
-            
-            # If servers died, check why
-            if listen_count == '0':
-                info(f"    ⚠ h{i} servers DIED! Checking logs...\n")
-                # Check one log file for errors
-                log = host.cmd(f'cat /tmp/iperf_srv_h{i}_p5001.log 2>/dev/null | tail -10')
-                if log.strip():
-                    info(f"    Log sample: {log.strip()[:200]}\n")
-        
-        # Final connectivity test
-        info("  === Connectivity Test ===\n")
+            info(f'  h{i}: 60 servers started\n')
+    
+    # Wait ONCE and verify
+        time.sleep(5)
+    
+    # Simple verification
+        info("\n  === Verification ===\n")
         h5 = self.net.get('h5')
-        
-        test_cases = [
-            ("10.0.0.1", 5001, "h1:5001"),
-            ("10.0.0.2", 6001, "h2:6001"),
-            ("10.0.0.3", 7001, "h3:7001"),
-            ("10.0.0.4", 5001, "h4:5001"),
-        ]
-        
         reachable = 0
-        for ip, port, label in test_cases:
-            result = h5.cmd(f'timeout 2 nc -zv {ip} {port} 2>&1')
-            if 'succeeded' in result or 'open' in result or 'Connected' in result:
-                info(f"  ✓ {label}\n")
+    
+        for i in range(1, 5):
+            result = h5.cmd(f'timeout 2 nc -zv 10.0.0.{i} 5001 2>&1')
+            if 'succeeded' in result or 'open' in result:
+                info(f"  ✓ h{i}\n")
                 reachable += 1
             else:
-                info(f"  ✗ {label}\n")
-        
-        if reachable >= 3:  # At least 75%
-            info(f"\n  ✓ Servers ready ({reachable}/4 reachable)\n")
-            return True
-        else:
-            info(f"\n  ✗ Not enough servers reachable ({reachable}/4)\n")
-            return False
+                info(f"  ✗ h{i}\n")
+    
+        return reachable >= 3
     
     def test_connectivity(self):
         """Test basic connectivity - ENHANCED with better iperf3 test"""

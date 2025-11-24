@@ -1,0 +1,51 @@
+loading app controllers/wrr_controller.py
+loading app ryu.controller.ofp_handler
+instantiating app controllers/wrr_controller.py of WRRLoadBalancerController
+======================================================================
+WRR Load Balancer Controller (TCP-AWARE) Started
+======================================================================
+Loaded weights from weights.json: {'10.0.0.1': 1, '10.0.0.2': 1, '10.0.0.3': 1, '10.0.0.4': 1}
+VIP: 10.0.0.100
+WRR Schedule: ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
+======================================================================
+instantiating app ryu.controller.ofp_handler of OFPHandler
+Switch s19 connected
+  s19: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s6 connected
+  s6: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s10 connected
+  s10: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s12 connected
+  s12: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s8 connected
+  s8: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s18 connected
+  s18: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s20 connected
+  s20: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s1 connected
+  s1: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s7 connected
+  s7: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s13 connected
+  s13: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s5 connected
+  s5: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s14 connected
+  s14: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s15 connected
+  s15: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s3 connected
+  s3: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s4 connected
+  s4: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s11 connected
+  s11: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s9 connected
+  s9: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s17 connected
+  s17: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s2 connected
+  s2: Installed VIP flow (priority 150) -> CONTROLLER
+Switch s16 connected
+  s16: Installed VIP flow (priority 150) -> CONTROLLER
